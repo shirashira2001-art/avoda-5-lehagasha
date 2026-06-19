@@ -1,0 +1,83 @@
+\xpg@aux {}{hebrew}
+\contentsline {section}{\numberline {1}תקציר (Abstract)}{5}{section.1}%
+\contentsline {section}{\numberline {2}מבוא (Introduction)}{6}{section.2}%
+\contentsline {section}{\numberline {3}מבוא}{6}{section.3}%
+\contentsline {section}{\numberline {4}סקירת ספרות (Literature Review)}{7}{section.4}%
+\contentsline {section}{\numberline {5}סקירת ספרות}{7}{section.5}%
+\contentsline {subsection}{\numberline {5.1}היסטוריה של בקרת רמזורים: מזמן קבוע למערכות אדפטיביות}{7}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}למידת חיזוק עמוקה (Deep Reinforcement Learning)}{7}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Q-Learning לעומת Policy Gradients בבקרת תנועה}{8}{subsection.5.3}%
+\contentsline {subsubsection}{\numberline {5.3.1}שיטות מבוססות ערך (\foreignlanguage {english}{Value-Based Methods})}{8}{subsubsection.5.3.1}%
+\contentsline {subsubsection}{\numberline {5.3.2}שיטות מבוססות מדיניות (\foreignlanguage {english}{Policy Gradient Methods})}{8}{subsubsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.4}וריאציות של DQN ושיפורים בארכיטקטורה}{8}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}טבלת סיכום של עבודות המחקר}{9}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}מערכות מרובות סוכנים: שיתוף פעולה לעומת תחרות}{9}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}ניתוח עבודות נבחרות}{9}{subsection.5.7}%
+\contentsline {section}{\numberline {6}מתודולוגיה (Methodology)}{11}{section.6}%
+\contentsline {section}{\numberline {7}מתודולוגיה}{11}{section.7}%
+\contentsline {subsection}{\numberline {7.1}ניסוח הבעיה כתהליך החלטה מרקובי (\foreignlanguage {english}{MDP})}{11}{subsection.7.1}%
+\contentsline {subsubsection}{\numberline {7.1.1}מרחב המצב (\foreignlanguage {english}{State Space - $\mathcal {S}$})}{11}{subsubsection.7.1.1}%
+\contentsline {subsubsection}{\numberline {7.1.2}מרחב הפעולה (\foreignlanguage {english}{Action Space - $\mathcal {A}$})}{11}{subsubsection.7.1.2}%
+\contentsline {subsubsection}{\numberline {7.1.3}פונקציית התגמול (\foreignlanguage {english}{Reward Function - $\mathcal {R}$})}{12}{subsubsection.7.1.3}%
+\contentsline {subsection}{\numberline {7.2}ארכיטקטורות מתקדמות: CoLight ו-PressLight}{12}{subsection.7.2}%
+\contentsline {subsubsection}{\numberline {7.2.1}מודל \foreignlanguage {english}{CoLight} ומנגנון קשב (\foreignlanguage {english}{Attention})}{12}{subsubsection.7.2.1}%
+\contentsline {subsubsection}{\numberline {7.2.2}מודל \foreignlanguage {english}{PressLight} ותיאוריית ה-\foreignlanguage {english}{Max Pressure}}{12}{subsubsection.7.2.2}%
+\contentsline {subsection}{\numberline {7.3}מימוש הסוכן ב-Python}{12}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}פרמטרי הסימולציה והגדרות ניסוי}{14}{subsection.7.4}%
+\contentsline {section}{\numberline {8}תוצאות וניתוח (Results and Analysis)}{15}{section.8}%
+\contentsline {section}{\numberline {9}תוצאות ודיון}{15}{section.9}%
+\contentsline {subsection}{\numberline {9.1}ניתוח מדדי ביצוע תנועתיים}{15}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}השפעות סביבתיות וקיימות}{15}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}ניתוח מרחבי ודינמיקת העומסים}{16}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}תהליך הלמידה וחסינות המודל}{16}{subsection.9.4}%
+\contentsline {subsubsection}{\numberline {9.4.1}בדיקת חסינות (\foreignlanguage {english}{Robustness Analysis})}{16}{subsubsection.9.4.1}%
+\contentsline {subsection}{\numberline {9.5}דיון בממצאים}{16}{subsection.9.5}%
+\contentsline {section}{\numberline {10}מקרי בוחן (Case Studies)}{18}{section.10}%
+\contentsline {section}{\numberline {11}ניתוחי אירוע (Case Studies)}{18}{section.11}%
+\contentsline {subsection}{\numberline {11.1}ניתוח אירוע 1: מרכז העסקים הראשי (CBD) של תל אביב}{18}{subsection.11.1}%
+\contentsline {subsubsection}{\numberline {11.1.1}תיאור טופולוגיית רשת הדרכים}{18}{subsubsection.11.1.1}%
+\contentsline {subsubsection}{\numberline {11.1.2}תרחישי סימולציה מפורטים}{19}{subsubsection.11.1.2}%
+\contentsline {paragraph}{תרחיש 1: שעת שיא בבוקר (\foreignlanguage {english}{Morning Rush Hour})}{19}{section*.2}%
+\contentsline {paragraph}{תרחיש 2: אירוע תאונת דרכים בדרך מנחם בגין}{19}{section*.3}%
+\contentsline {paragraph}{תרחיש 3: מזג אוויר גשום וראות לקויה}{19}{section*.4}%
+\contentsline {subsubsection}{\numberline {11.1.3}דיון בהסתגלות מערכת הסוכנים המרובים}{20}{subsubsection.11.1.3}%
+\contentsline {subsubsection}{\numberline {11.1.4}טבלה השוואתית: ביצועים ב-CBD תל אביב}{20}{subsubsection.11.1.4}%
+\contentsline {subsection}{\numberline {11.2}ניתוח אירוע 2: מחלפים וצמתים פרבריים בחיפה}{21}{subsection.11.2}%
+\contentsline {subsubsection}{\numberline {11.2.1}תיאור טופולוגיית רשת הדרכים}{21}{subsubsection.11.2.1}%
+\contentsline {subsubsection}{\numberline {11.2.2}תרחישי סימולציה מפורטים}{21}{subsubsection.11.2.2}%
+\contentsline {paragraph}{תרחיש 1: שעת שיא אחר הצהריים}{21}{section*.5}%
+\contentsline {paragraph}{תרחיש 2: חסימה פתאומית במנהרות הכרמל}{22}{section*.6}%
+\contentsline {paragraph}{תרחיש 3: גשם זלעפות וערפל על הר הכרמל}{22}{section*.7}%
+\contentsline {subsubsection}{\numberline {11.2.3}דיון בהסתגלות מערכת הסוכנים המרובים}{22}{subsubsection.11.2.3}%
+\contentsline {subsubsection}{\numberline {11.2.4}טבלה השוואתית: ביצועים בחיפה}{22}{subsubsection.11.2.4}%
+\contentsline {subsection}{\numberline {11.3}ניתוח אירוע 3: תעדוף רכבי חירום (\foreignlanguage {english}{Emergency Vehicle Preemption})}{23}{subsection.11.3}%
+\contentsline {subsubsection}{\numberline {11.3.1}תיאור טופולוגיית רשת הדרכים}{23}{subsubsection.11.3.1}%
+\contentsline {subsubsection}{\numberline {11.3.2}תרחישי סימולציה מפורטים}{23}{subsubsection.11.3.2}%
+\contentsline {paragraph}{תרחיש 1: מעבר אמבולנס דחוף בשעת שיא}{23}{section*.8}%
+\contentsline {paragraph}{תרחיש 2: מספר רכבי חירום בנתיבים מצטלבים}{23}{section*.9}%
+\contentsline {paragraph}{תרחיש 3: שלב ההתאוששות לאחר אירוע חירום}{24}{section*.10}%
+\contentsline {subsubsection}{\numberline {11.3.3}דיון בהסתגלות מערכת הסוכנים המרובים}{24}{subsubsection.11.3.3}%
+\contentsline {subsubsection}{\numberline {11.3.4}טבלה השוואתית: השפעת תעדוף רכבי חירום}{24}{subsubsection.11.3.4}%
+\contentsline {subsection}{\numberline {11.4}אתגרים טכניים במימוש המערכת (\foreignlanguage {english}{Implementation Challenges})}{25}{subsection.11.4}%
+\contentsline {subsubsection}{\numberline {11.4.1}בעיית ה-\foreignlanguage {english}{Non-stationarity} במרחב המבוזר}{25}{subsubsection.11.4.1}%
+\contentsline {subsubsection}{\numberline {11.4.2}סנכרון נתונים וזמני השהייה (\foreignlanguage {english}{Latency})}{25}{subsubsection.11.4.2}%
+\contentsline {subsubsection}{\numberline {11.4.3}כיול המודל לסוגי רכבים שונים}{25}{subsubsection.11.4.3}%
+\contentsline {subsection}{\numberline {11.5}ניתוח השוואתי עם פרויקטים דומים בעולם}{25}{subsection.11.5}%
+\contentsline {subsubsection}{\numberline {11.5.1}השוואה למערכת \foreignlanguage {english}{City Brain} של Hangzhou}{25}{subsubsection.11.5.1}%
+\contentsline {subsubsection}{\numberline {11.5.2}השוואה לניסויי \foreignlanguage {english}{DQN} בסינגפור}{26}{subsubsection.11.5.2}%
+\contentsline {subsection}{\numberline {11.6}ניתוח אינטגרטיבי של התוצאות}{26}{subsection.11.6}%
+\contentsline {subsection}{\numberline {11.7}ניתוח עומק: כיצד הסוכנים לומדים שיתוף פעולה?}{27}{subsection.11.7}%
+\contentsline {subsubsection}{\numberline {11.7.1}מנגנון ה-\foreignlanguage {english}{Credit Assignment} במרחב המבוזר}{27}{subsubsection.11.7.1}%
+\contentsline {subsubsection}{\numberline {11.7.2}חוסן (\foreignlanguage {english}{Robustness}) תחת תנאי אי-ודאות}{27}{subsubsection.11.7.2}%
+\contentsline {subsubsection}{\numberline {11.7.3}השפעות סביבתיות ובריאותיות ארוכות טווח}{27}{subsubsection.11.7.3}%
+\contentsline {subsubsection}{\numberline {11.7.4}סיכום ממצאי ניתוחי האירוע}{27}{subsubsection.11.7.4}%
+\contentsline {section}{\numberline {12}סיכום ומסקנות (Conclusion)}{29}{section.12}%
+\contentsline {section}{\numberline {13}סיכום ומסקנות (Conclusion)}{29}{section.13}%
+\contentsline {subsection}{\numberline {13.1}תרומת המחקר}{29}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}מגבלות המחקר}{29}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}כיווני מחקר עתידיים}{29}{subsection.13.3}%
+\contentsline {subsubsection}{\numberline {13.3.1}שילוב רשתות דור 5 (\foreignlanguage {english}{5G}) ו-V2X}{29}{subsubsection.13.3.1}%
+\contentsline {subsubsection}{\numberline {13.3.2}למידה מבוזרת מבוססת \foreignlanguage {english}{Federated Learning}}{29}{subsubsection.13.3.2}%
+\contentsline {subsubsection}{\numberline {13.3.3}ניהול תנועה רב-שכבתי ומשולב}{30}{subsubsection.13.3.3}%
+\contentsline {subsubsection}{\numberline {13.3.4}חסינות מפני התקפות סייבר}{30}{subsubsection.13.3.4}%
+\contentsline {subsection}{\numberline {13.4}מילים אחרונות}{31}{subsection.13.4}%

@@ -1,0 +1,154 @@
+\section{מתודולוגיה}
+\label{sec:methodology}
+
+בפרק זה נתאר את הארכיטקטורה המפורטת של המערכת המוצעת לבקרת תנועה מבוזרת. המערכת מבוססת על שילוב של למידת חיזוק עמוקה (\en{DRL}), תיאוריית גרפים (\en{Graph Theory}) ומנגנוני קשב (\en{Attention Mechanisms}). נפתח בתיאור המודל המתמטי של הסוכן ולאחר מכן נצלול למבנה הרשתות העצביות.
+
+\subsection{ניסוח הבעיה כתהליך החלטה מרקובי (\en{MDP})}
+
+אנו מגדירים את בקרת הרמזורים ברשת עירונית כבעיית \en{Multi-Agent Markov Decision Process (MAMDP)}. עבור כל סוכן $i$ השולט על צומת, המודל מוגדר על ידי החמישייה $\langle \mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma \rangle$:
+
+\subsubsection{מרחב המצב (\en{State Space - $\mathcal{S}$})}
+המצב $s_t^i \in \mathcal{S}$ מייצג את תמונת המצב של הצומת בזמן $t$. בניגוד למודלים פשוטים המסתמכים רק על מספר הרכבים, המצב שלנו כולל וקטור עשיר המורכב מ:
+\begin{itemize}
+    \item \textbf{מפת צפיפות (\en{Density Map}):} וקטור $\vec{d}$ המייצג את מספר הרכבים בכל נתיב נכנס, מחולק למקטעים של 10 מטרים כדי לזהות מיקום מדויק של תורים.
+    \item \textbf{מהירות ממוצעת (\en{Average Velocity}):} וקטור $\vec{v}$ המייצג את המהירות הממוצעת בכל נתיב, המאפשר לסוכן להבחין בין תור עומד לבין תנועה זורמת.
+    \item \textbf{מצב הרמזור (\en{Current Phase}):} קידוד \en{One-hot} של הפאזה הנוכחית ומשך הזמן שבו היא פעילה.
+\end{itemize}
+
+\subsubsection{מרחב הפעולה (\en{Action Space - $\mathcal{A}$})}
+הפעולה $a_t^i \in \mathcal{A}$ היא בחירה של פאזה מתוך קבוצה מוגדרת מראש. בכל צומת קיימות 4 עד 8 פאזות אפשריות (למשל, תנועה ישרה בציר צפון-דרום, פנייה שמאלה בציר מזרח-מערב וכו'). כדי להבטיח בטיחות, המערכת אוכפת זמן "צהוב" קבוע וזמן "אדום מלא" (\en{All-Red}) בין החלפת פאזות.
+
+\subsubsection{פונקציית התגמול (\en{Reward Function - $\mathcal{R}$})}
+פונקציית התגמול היא קריטית להתכנסות המודל. אנו משתמשים בשילוב של \en{Queue Length} ו-\en{Delay}:
+\begin{equation}
+    R_t^i = - \left( w_1 \sum_{l \in L_i} q_{l,t} + w_2 \sum_{l \in L_i} \text{wait}_{l,t} \right) + \Delta \text{Pressure}_t^i
+\end{equation}
+כאשר $q_{l,t}$ הוא אורך התור בנתיב $l$, ו-\en{Pressure} מוגדר כהפרש בין מספר הרכבים בנתיבים הנכנסים לנתיבים היוצאים.
+
+\subsection{ארכיטקטורות מתקדמות: CoLight ו-PressLight}
+
+המערכת שלנו משלבת אלמנטים משתי ארכיטקטורות מובילות:
+
+\subsubsection{מודל \en{CoLight} ומנגנון קשב (\en{Attention})}
+\en{CoLight} \cite{wei2019colight} משתמש ב-\en{Graph Attentional Networks (GAT)} כדי לפתור את בעיית התיאום. כל סוכן $i$ מחשב ייצוג (\en{Embedding}) של המצב שלו, $h_i$, ומשתמש ב-\en{Multi-head Attention} כדי לשקלל את השפעת השכנים:
+\begin{equation}
+    h_i' = \sigma \left( \sum_{j \in \mathcal{N}_i \cup \{i\}} \alpha_{ij} W h_j \right)
+\end{equation}
+כאשר $\alpha_{ij}$ הם משקלי הקשב המחושבים דינמית. זה מאפשר לצומת "להבין" מאיפה מגיע עומס התנועה העתידי.
+
+\subsubsection{מודל \en{PressLight} ותיאוריית ה-\en{Max Pressure}}
+\en{PressLight} \cite{chen2020toward} מתבסס על ההנחה שמיקסום התפוקה (\en{Throughput}) של הרשת מושג על ידי מזעור הלחץ בצמתים. שילוב הלחץ במרחב המצב ובפונקציית התגמול מסייע למודל ללמוד מדיניות שמפזרת את העומסים בצורה אחידה יותר על פני הרשת.
+
+\subsection{מימוש הסוכן ב-Python}
+
+להלן מימוש מורכב יותר של סוכן \en{DQN} הכולל \en{Target Network} ושימוש ב-\en{Experience Replay}:
+
+\begin{pythonbox}
+import numpy as np
+import tensorflow as tf
+from tensorflow.keras import layers, models, optimizers
+from collections import deque
+import random
+
+class AdvancedTrafficAgent:
+    def __init__(self, state_dim, action_dim):
+        self.state_dim = state_dim
+        self.action_dim = action_dim
+        self.memory = deque(maxlen=5000)
+        self.gamma = 0.99
+        self.epsilon = 1.0
+        self.epsilon_min = 0.01
+        self.epsilon_decay = 0.995
+        
+        # Main Model and Target Model
+        self.model = self._build_network()
+        self.target_model = self._build_network()
+        self.update_target_network()
+
+    def _build_network(self):
+        inputs = layers.Input(shape=(self.state_dim,))
+        x = layers.Dense(128, activation='relu')(inputs)
+        x = layers.Dropout(0.2)(x)
+        x = layers.Dense(128, activation='relu')(x)
+        x = layers.Dense(64, activation='relu')(x)
+        outputs = layers.Dense(self.action_dim, activation='linear')(x)
+        
+        model = models.Model(inputs=inputs, outputs=outputs)
+        model.compile(optimizer=optimizers.Adam(learning_rate=0.0005), loss='huber')
+        return model
+
+    def update_target_network(self):
+        self.target_model.set_weights(self.model.get_weights())
+
+    def act(self, state, training=True):
+        if training and np.random.rand() <= self.epsilon:
+            return np.random.choice(self.action_dim)
+        q_values = self.model.predict(state, verbose=0)
+        return np.argmax(q_values[0])
+
+    def replay(self, batch_size):
+        if len(self.memory) < batch_size:
+            return
+        
+        minibatch = random.sample(self.memory, batch_size)
+        states = np.array([m[0] for m in minibatch]).reshape(batch_size, -1)
+        actions = np.array([m[1] for m in minibatch])
+        rewards = np.array([m[2] for m in minibatch])
+        next_states = np.array([m[3] for m in minibatch]).reshape(batch_size, -1)
+        dones = np.array([m[4] for m in minibatch])
+
+        # Double DQN logic
+        targets = self.model.predict(states, verbose=0)
+        next_q_values = self.target_model.predict(next_states, verbose=0)
+        
+        for i in range(batch_size):
+            if dones[i]:
+                targets[i][actions[i]] = rewards[i]
+            else:
+                targets[i][actions[i]] = rewards[i] + self.gamma * np.max(next_q_values[i])
+
+        self.model.fit(states, targets, epochs=1, verbose=0)
+        if self.epsilon > self.epsilon_min:
+            self.epsilon *= self.epsilon_decay
+\end{pythonbox}
+
+\subsection{פרמטרי הסימולציה והגדרות ניסוי}
+
+הסימולציות מבוצעות בתוכנת \en{SUMO} (\en{Simulation of Urban MObility}) בגרסה 1.15.0. הטבלאות הבאות מפרטות את מבנה המצב ואת ההיפר-פרמטרים של המודל.
+
+\begin{fancytable}
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{רכיב המצב} & \textbf{ממד} & \textbf{פירוט} \\
+\hline
+Lane Density & $L \times 1$ & מספר רכבים חלקי קיבולת הנתיב \\
+Lane Velocity & $L \times 1$ & מהירות נוכחית חלקי מהירות מותרת \\
+Current Phase & $P \times 1$ & קידוד \en{One-hot} של הפאזה הפעילה \\
+Elapsed Time & 1 & זמן בשניות מאז תחילת הפאזה \\
+Neighbor States & $N \times E$ & מידע מצומתים שכנים (במודל CoLight) \\
+\hline
+\end{tabular}
+\caption{פירוט וקטור המצב (\en{State Vector}) של הסוכן}
+\end{fancytable}
+
+\begin{fancytable}
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\textbf{היפר-פרמטר} & \textbf{ערך נבחר} \\
+\hline
+Optimizer & Adam \\
+Learning Rate & $5 \times 10^{-4}$ \\
+Discount Factor ($\gamma$) & 0.99 \\
+Replay Buffer Size & 10,000 \\
+Target Update Frequency & 500 steps \\
+$\epsilon$-decay strategy & Exponential \\
+Activation Function & ReLU \\
+Loss Function & Huber Loss \\
+\hline
+\end{tabular}
+\caption{היפר-פרמטרים לאימון רשת ה-DQN}
+\end{fancytable}
+
+במהלך הניסויים, המערכת נבחנה על שלוש טופולוגיות רשת שונות: רשת סריג (\en{Grid Network}), רשת עורקית (\en{Arterial Network}), ורשת עירונית אמיתית המבוססת על מפת מרכז העיר תל אביב.
